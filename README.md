@@ -11,7 +11,7 @@
 
 Ever driven to the pharmacy, the recycling center or the supermarket only to find it closed five minutes ago? Point of Interest knows the opening hours of the places you care about and tells Home Assistant whether they are open, when they open or close next, and when that is about to happen—on a dashboard, in a notification or in any automation.
 
-<img alt="Overview of three places in a Markdown card" src="https://pixelspringer.com/point-of-interest-home-assistant/assets/screenshots/example-1-light.png" width="480">
+<img alt="Point of Interest badges on a Home Assistant dashboard" src="https://pixelspringer.com/point-of-interest-home-assistant/assets/screenshots/badges-dark.png" width="480">
 
 **Documentation:** [English](https://pixelspringer.com/point-of-interest-home-assistant/) · [Deutsch](https://pixelspringer.com/point-of-interest-home-assistant/de/)
 
