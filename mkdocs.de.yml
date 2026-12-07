@@ -1,0 +1,21 @@
+# German documentation, built after mkdocs.yml into site/de.
+INHERIT: mkdocs.yml
+site_url: https://pixelspringer.com/point-of-interest-home-assistant/de/
+site_description: Öffnungszeiten von Geschäften, Ärzten und Einrichtungen als Entitäten in Home Assistant
+edit_uri: edit/main/docs/de/
+docs_dir: docs/de
+site_dir: site/de
+
+theme:
+  language: de
+
+nav:
+  - Überblick: index.md
+  - Installation und Entfernen: installation.md
+  - Einrichtung: setup.md
+  - Format der Öffnungszeiten: opening-hours.md
+  - Entitäten: entities.md
+  - Beispiele: examples.md
+  - Datenschutz: privacy.md
+  - Fehlerbehebung: troubleshooting.md
+  - Einschränkungen und Sprachen: limitations.md

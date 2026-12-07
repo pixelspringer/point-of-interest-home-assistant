@@ -1,0 +1,126 @@
+# Each card is one YAML document. The "--8<--" lines mark the parts the
+# documentation embeds, every card is checked and photographed by screenshots/.
+# The order matters: card N becomes the screenshot example-N.
+
+# ------------------------------------------------------------------- display
+# --8<-- [start:overview]
+# Overview of several places, independent of the language of Home Assistant:
+# 🟢 open, 🟠 closes soon, 🟡 opens soon, 🔴 closed
+type: markdown
+content: >-
+  {% for place in ['bakery', 'pharmacy', 'recycling_center'] %}
+  {%- set status = 'binary_sensor.' ~ place ~ '_operating_status' %}
+  {%- if is_state('binary_sensor.' ~ place ~ '_closing_soon', 'on') %}🟠
+  {%- elif is_state('binary_sensor.' ~ place ~ '_opening_soon', 'on') %}🟡
+  {%- elif is_state(status, 'on') %}🟢
+  {%- else %}🔴
+  {%- endif %}
+  **{{ device_attr(status, 'name') }}** · {{ states('sensor.' ~ place ~ '_text_short_with_duration') }}
+
+  {% endfor %}
+# --8<-- [end:overview]
+
+---
+# --8<-- [start:entities]
+# One place with the status, the next change as time and as texts
+type: entities
+title: Pharmacy
+entities:
+  - entity: binary_sensor.pharmacy_operating_status
+    name: Status
+  - entity: sensor.pharmacy_next_change
+    name: Next change
+  - entity: sensor.pharmacy_text_short_with_time
+    name: With time
+  - entity: sensor.pharmacy_text_short_with_duration
+    name: With duration
+# --8<-- [end:entities]
+
+---
+# --8<-- [start:heading]
+# Heading with badges, e.g. above other cards of the same place
+type: heading
+heading: Bakery
+icon: mdi:baguette
+badges:
+  - type: entity
+    entity: binary_sensor.bakery_operating_status
+  - type: entity
+    entity: sensor.bakery_text_short_with_duration
+# --8<-- [end:heading]
+
+---
+# --8<-- [start:status-text]
+# Full sentence, e.g. under a picture of the shop
+type: markdown
+content: >-
+  ### {{ device_attr('sensor.bakery_text_long_with_time', 'name') }}
+
+  {{ states('sensor.bakery_text_long_with_time') }}
+# --8<-- [end:status-text]
+
+# -------------------------------------------------------------------- react
+---
+# --8<-- [start:closing-soon]
+# Only shown while the place closes soon
+type: conditional
+conditions:
+  - condition: state
+    entity: binary_sensor.pharmacy_closing_soon
+    state: "on"
+card:
+  type: markdown
+  content: >-
+    ⏰ **{{ device_attr('binary_sensor.pharmacy_closing_soon', 'name') }}**:
+    {{ states('sensor.pharmacy_text_short_with_time') }}
+# --8<-- [end:closing-soon]
+
+---
+# --8<-- [start:open-now]
+# Only the places that are open right now
+type: entity-filter
+entities:
+  - binary_sensor.bakery_operating_status
+  - binary_sensor.pharmacy_operating_status
+  - binary_sensor.recycling_center_operating_status
+conditions:
+  - condition: state
+    state: "on"
+card:
+  type: entities
+  title: Open now
+# --8<-- [end:open-now]
+
+# ------------------------------------------------------------------ compute
+---
+# --8<-- [start:compute]
+# Own formats calculated from the timestamp of the next change
+type: markdown
+content: >-
+  {%- set change = as_datetime(states('sensor.pharmacy_next_change')) %}
+  {%- set minutes = ((change - now()).total_seconds() / 60) | int %}
+  {%- set open = is_state('binary_sensor.pharmacy_operating_status', 'on') %}
+  **{{ device_attr('sensor.pharmacy_next_change', 'name') }}**
+
+  {{ 'Open' if open else 'Closed' }} for another
+  **{{ minutes // 60 }} h {{ minutes % 60 }} min**,
+  until {{ as_local(change).strftime('%H:%M') }}.
+# --8<-- [end:compute]
+# ------------------------------------------------------ card of the integration
+---
+# --8<-- [start:card]
+# Card of the integration: all places with traffic light, operating status and
+# next change, no template needed
+type: custom:point-of-interest-card
+title: Shopping
+# --8<-- [end:card]
+
+---
+# --8<-- [start:card-filtered]
+# Only some places, with the time of the next change
+type: custom:point-of-interest-card
+entities:
+  - binary_sensor.bakery_operating_status
+  - binary_sensor.pharmacy_operating_status
+variant: time
+# --8<-- [end:card-filtered]

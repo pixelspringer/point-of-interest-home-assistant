@@ -1,0 +1,7 @@
+# Configuration of the local development instance (scripts/develop).
+default_config:
+
+logger:
+  default: info
+  logs:
+    custom_components.point_of_interest: debug

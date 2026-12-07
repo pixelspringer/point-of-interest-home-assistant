@@ -1,0 +1,94 @@
+# Example automations, checked by screenshots/shoot.py. The "--8<--" lines
+# mark the parts the documentation embeds.
+
+# --8<-- [start:closing-soon]
+- id: point_of_interest_pharmacy_closing_soon
+  alias: "Point of Interest: pharmacy closes soon"
+  description: Notification as soon as the advance notice before closing starts.
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.pharmacy_closing_soon
+      to: "on"
+  actions:
+    - action: notify.notify
+      data:
+        title: "{{ device_attr('binary_sensor.pharmacy_closing_soon', 'name') }}"
+        message: "{{ states('sensor.pharmacy_text_short_with_duration') }}"
+# --8<-- [end:closing-soon]
+
+# --8<-- [start:opened]
+- id: point_of_interest_bakery_opened
+  alias: "Point of Interest: bakery opened"
+  description: Notification when the bakery opens, only on weekends.
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.bakery_operating_status
+      from: "off"
+      to: "on"
+  conditions:
+    - condition: time
+      weekday: [sat, sun]
+  actions:
+    - action: notify.notify
+      data:
+        title: "{{ device_attr('binary_sensor.bakery_operating_status', 'name') }}"
+        message: "{{ states('sensor.bakery_text_long_with_time') }}"
+# --8<-- [end:opened]
+
+# --8<-- [start:leaving]
+- id: point_of_interest_leaving_pharmacy_closed
+  alias: "Point of Interest: warning when leaving home"
+  description: Warning when leaving home while the pharmacy is closed.
+  triggers:
+    - trigger: state
+      entity_id: person.demo
+      from: home
+  conditions:
+    - condition: state
+      entity_id: binary_sensor.pharmacy_operating_status
+      state: "off"
+  actions:
+    - action: notify.notify
+      data:
+        title: "{{ device_attr('binary_sensor.pharmacy_operating_status', 'name') }}"
+        message: "{{ states('sensor.pharmacy_text_long_with_duration') }}"
+# --8<-- [end:leaving]
+
+# --8<-- [start:opens-today]
+- id: point_of_interest_recycling_center_opens_today
+  alias: "Point of Interest: recycling center opens today"
+  description: Morning reminder on days on which the recycling center opens.
+  triggers:
+    - trigger: time
+      at: "08:00:00"
+  conditions:
+    - condition: template
+      value_template: >-
+        {{ has_value('sensor.recycling_center_next_change')
+           and is_state('binary_sensor.recycling_center_operating_status', 'off')
+           and as_local(as_datetime(states('sensor.recycling_center_next_change'))).date()
+               == now().date() }}
+  actions:
+    - action: notify.notify
+      data:
+        title: "{{ device_attr('binary_sensor.recycling_center_operating_status', 'name') }}"
+        message: "{{ states('sensor.recycling_center_text_short_with_time') }}"
+# --8<-- [end:opens-today]
+
+# --8<-- [start:speak]
+- id: point_of_interest_speak_status
+  alias: "Point of Interest: announce opening hours"
+  description: Speaks the status of the pharmacy, e.g. started by a button.
+  triggers:
+    - trigger: event
+      event_type: point_of_interest_announce
+  actions:
+    - action: tts.speak
+      target:
+        entity_id: tts.google_translate_en_com
+      data:
+        media_player_entity_id: media_player.kitchen
+        message: >-
+          {{ device_attr('binary_sensor.pharmacy_operating_status', 'name') }}:
+          {{ states('sensor.pharmacy_text_long_with_duration') }}
+# --8<-- [end:speak]

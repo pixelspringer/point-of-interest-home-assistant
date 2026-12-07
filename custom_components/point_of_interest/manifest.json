@@ -1,0 +1,15 @@
+{
+  "domain": "point_of_interest",
+  "name": "Point of Interest",
+  "after_dependencies": ["frontend", "http"],
+  "codeowners": ["@marc-teuber"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://pixelspringer.com/point-of-interest-home-assistant/",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/pixelspringer/point-of-interest-home-assistant/issues",
+  "loggers": ["holidays"],
+  "requirements": ["holidays>=0.84"],
+  "version": "1.0.0"
+}

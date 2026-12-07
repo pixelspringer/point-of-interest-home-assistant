@@ -1,0 +1,227 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ort hinzufügen",
+        "description": "Gib dem Ort einen Namen und wähle, woher seine Öffnungszeiten kommen. Alles lässt sich später ändern.",
+        "data": {
+          "poi_name": "Name",
+          "icon": "Symbol",
+          "source": "Quelle der Öffnungszeiten"
+        },
+        "data_description": {
+          "poi_name": "Zum Beispiel Bäckerei, Apotheke oder Wertstoffhof. Wird als Gerätename verwendet.",
+          "icon": "Wird beim Betriebsstatus und bei den Texten in allen Dashboards angezeigt, zum Beispiel mdi:food-croissant oder mdi:pill. Leer: Ladensymbole, die den Status zeigen.",
+          "source": "Automatisch: über einen Suchbegriff bei OpenStreetMap gesucht und wöchentlich aktualisiert. Manuell: Du trägst die Zeiten selbst ein, entweder als Wochenplan (eine Zeitspanne pro Tag, im Bereich Konfiguration der Geräteseite) oder im OSM-Format (nächster Schritt, auch für Pausen, Feiertage und Sondertage)."
+        }
+      },
+      "details": {
+        "title": "Öffnungszeiten und Feiertage",
+        "description": "Richte die gewählte Quelle ein. Feiertage (PH) sind die des in Home Assistant eingestellten Landes ({country}).",
+        "data": {
+          "osm_search_string": "OSM-Suche: Suchbegriff",
+          "custom_opening_hours": "OSM-Format: Öffnungszeiten",
+          "holiday_subdivision": "Region für Feiertage"
+        },
+        "data_description": {
+          "osm_search_string": "Name und Ort, zum Beispiel „EDEKA Musterstadt“.",
+          "custom_opening_hours": "Zum Beispiel „Mo-Fr 08:00-12:00,14:00-18:00; Sa 09:00-13:00; PH off“.",
+          "holiday_subdivision": "Bundesland oder Region mit zusätzlichen Feiertagen, zum Beispiel NW für Nordrhein-Westfalen. Leer: nur bundesweite Feiertage."
+        }
+      }
+    },
+    "error": {
+      "name_required": "Gib einen Namen ein.",
+      "name_exists": "Ein Ort mit diesem Namen existiert bereits.",
+      "search_required": "Gib einen Suchbegriff für OpenStreetMap ein.",
+      "opening_hours_required": "Gib die Öffnungszeiten ein.",
+      "invalid_opening_hours": "Die Öffnungszeiten können nicht gelesen werden. Verwende das OpenStreetMap-Format, zum Beispiel „Mo-Fr 08:00-18:00“."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ort bearbeiten",
+        "description": "Feiertage (PH) sind die des in Home Assistant eingestellten Landes ({country}).",
+        "data": {
+          "poi_name": "Name",
+          "icon": "Symbol",
+          "source": "Quelle der Öffnungszeiten",
+          "osm_search_string": "OSM-Suche: Suchbegriff",
+          "custom_opening_hours": "OSM-Format: Öffnungszeiten",
+          "holiday_subdivision": "Region für Feiertage"
+        },
+        "data_description": {
+          "poi_name": "Ein neuer Name benennt das Gerät um, aber nicht die Entitäts-IDs.",
+          "icon": "Wird beim Betriebsstatus und bei den Texten in allen Dashboards angezeigt, zum Beispiel mdi:food-croissant oder mdi:pill. Leer: Ladensymbole, die den Status zeigen.",
+          "source": "Automatisch: über den Suchbegriff bei OpenStreetMap gesucht und wöchentlich aktualisiert. Manuell: Du trägst die Zeiten selbst ein, entweder als Wochenplan (eine Zeitspanne pro Tag, im Bereich Konfiguration der Geräteseite) oder im OSM-Format (Feld unten, auch für Pausen, Feiertage und Sondertage).",
+          "osm_search_string": "Name und Ort, zum Beispiel „EDEKA Musterstadt“. Ein geänderter Begriff wird neu gesucht.",
+          "custom_opening_hours": "Zum Beispiel „Mo-Fr 08:00-12:00,14:00-18:00; Sa 09:00-13:00; PH off“.",
+          "holiday_subdivision": "Bundesland oder Region mit zusätzlichen Feiertagen, zum Beispiel NW für Nordrhein-Westfalen. Leer: nur bundesweite Feiertage."
+        }
+      }
+    },
+    "error": {
+      "name_required": "Gib einen Namen ein.",
+      "name_exists": "Ein Ort mit diesem Namen existiert bereits.",
+      "search_required": "Gib einen Suchbegriff für OpenStreetMap ein.",
+      "opening_hours_required": "Gib die Öffnungszeiten ein.",
+      "invalid_opening_hours": "Die Öffnungszeiten können nicht gelesen werden. Verwende das OpenStreetMap-Format, zum Beispiel „Mo-Fr 08:00-18:00“."
+    }
+  },
+  "selector": {
+    "source": {
+      "options": {
+        "openstreetmap": "Automatisch: OpenStreetMap (OSM)",
+        "config_weekdays": "Manuell: Wochenplan",
+        "config_custom": "Manuell: OSM-Format"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "operating_status": {
+        "name": "Betriebsstatus",
+        "state_attributes": {
+          "source": {
+            "name": "Quelle",
+            "state": {
+              "openstreetmap": "Automatisch: OpenStreetMap (OSM)",
+              "config_weekdays": "Manuell: Wochenplan",
+              "config_custom": "Manuell: OSM-Format"
+            }
+          },
+          "opening_hours": {
+            "name": "Öffnungszeiten"
+          },
+          "next_change": {
+            "name": "Nächste Änderung"
+          },
+          "text_short_with_time": {
+            "name": "Text kurz mit Uhrzeit"
+          },
+          "text_short_with_duration": {
+            "name": "Text kurz mit Dauer"
+          },
+          "text_long_with_time": {
+            "name": "Text lang mit Uhrzeit"
+          },
+          "text_long_with_duration": {
+            "name": "Text lang mit Dauer"
+          }
+        }
+      },
+      "closing_soon": {
+        "name": "Schließt bald"
+      },
+      "opening_soon": {
+        "name": "Öffnet bald"
+      }
+    },
+    "button": {
+      "query_opening_hours": {
+        "name": "OSM-Suche: Jetzt suchen"
+      }
+    },
+    "number": {
+      "pre_warning_time": {
+        "name": "Vorlaufzeit für „bald“"
+      }
+    },
+    "select": {
+      "source": {
+        "name": "Quelle der Öffnungszeiten",
+        "state": {
+          "openstreetmap": "Automatisch: OpenStreetMap (OSM)",
+          "config_weekdays": "Manuell: Wochenplan",
+          "config_custom": "Manuell: OSM-Format"
+        }
+      },
+      "first_weekday": {
+        "name": "Wochenplan: Erster Tag",
+        "state": {
+          "monday": "Montag",
+          "tuesday": "Dienstag",
+          "wednesday": "Mittwoch",
+          "thursday": "Donnerstag",
+          "friday": "Freitag",
+          "saturday": "Samstag",
+          "sunday": "Sonntag"
+        }
+      }
+    },
+    "sensor": {
+      "next_change": {
+        "name": "Nächste Änderung"
+      },
+      "text_short_with_duration": {
+        "name": "Text kurz mit Dauer"
+      },
+      "text_short_with_time": {
+        "name": "Text kurz mit Uhrzeit"
+      },
+      "text_long_with_duration": {
+        "name": "Text lang mit Dauer"
+      },
+      "text_long_with_time": {
+        "name": "Text lang mit Uhrzeit"
+      },
+      "weekday_schedule": {
+        "name": "Wochenplan: Im OSM-Format"
+      },
+      "osm_status": {
+        "name": "OSM-Suche: Ergebnis",
+        "state": {
+          "not_queried": "Noch nicht gesucht",
+          "not_configured": "Kein Suchbegriff",
+          "found": "Gefunden",
+          "not_found": "Nicht gefunden",
+          "error": "Fehler"
+        },
+        "state_attributes": {
+          "place": {
+            "name": "Ort"
+          },
+          "queried_at": {
+            "name": "Gesucht am"
+          },
+          "error": {
+            "name": "Fehler"
+          }
+        }
+      },
+      "osm_opening_hours": {
+        "name": "OSM-Suche: Gefundene Öffnungszeiten",
+        "state_attributes": {
+          "full_text": {
+            "name": "Vollständiger Text"
+          }
+        }
+      }
+    },
+    "text": {
+      "search_string": {
+        "name": "OSM-Suche: Suchbegriff"
+      },
+      "custom_opening_hours": {
+        "name": "OSM-Format: Öffnungszeiten"
+      }
+    },
+    "time": {
+      "schedule_open": {
+        "name": "Wochenplan: Tag {day} ab"
+      },
+      "schedule_close": {
+        "name": "Wochenplan: Tag {day} bis"
+      }
+    }
+  },
+  "exceptions": {
+    "lookup_failed": {
+      "message": "Die Suche bei OpenStreetMap ist fehlgeschlagen: {error}"
+    },
+    "invalid_opening_hours": {
+      "message": "Die Öffnungszeiten „{value}“ können nicht gelesen werden. Verwende das OpenStreetMap-Format, zum Beispiel „Mo-Fr 08:00-18:00“."
+    }
+  }
+}

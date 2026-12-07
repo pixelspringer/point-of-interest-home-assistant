@@ -1,0 +1,37 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "operating_status": { "default": "mdi:store-clock", "state": { "on": "mdi:store-check", "off": "mdi:store-remove" } },
+      "closing_soon": { "default": "mdi:store-alert", "state": { "off": "mdi:store-clock-outline" } },
+      "opening_soon": { "default": "mdi:store-alert-outline", "state": { "off": "mdi:store-clock-outline" } }
+    },
+    "button": {
+      "query_opening_hours": { "default": "mdi:store-search" }
+    },
+    "number": {
+      "pre_warning_time": { "default": "mdi:clock-alert" }
+    },
+    "select": {
+      "source": { "default": "mdi:clock-search-outline" },
+      "first_weekday": { "default": "mdi:calendar-start" }
+    },
+    "sensor": {
+      "next_change": { "default": "mdi:clock-outline" },
+      "text_short_with_time": { "default": "mdi:clock-time-four-outline" },
+      "text_short_with_duration": { "default": "mdi:clock-fast" },
+      "text_long_with_time": { "default": "mdi:information-outline" },
+      "text_long_with_duration": { "default": "mdi:information-outline" },
+      "weekday_schedule": { "default": "mdi:calendar-clock" },
+      "osm_status": { "default": "mdi:map-search-outline" },
+      "osm_opening_hours": { "default": "mdi:clock-check-outline" }
+    },
+    "text": {
+      "search_string": { "default": "mdi:magnify" },
+      "custom_opening_hours": { "default": "mdi:clock-edit-outline" }
+    },
+    "time": {
+      "schedule_open": { "default": "mdi:clock-start" },
+      "schedule_close": { "default": "mdi:clock-end" }
+    }
+  }
+}

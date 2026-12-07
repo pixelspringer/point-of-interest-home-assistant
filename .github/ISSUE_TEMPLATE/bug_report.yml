@@ -1,0 +1,99 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a problem. For questions, use the question form instead; for security issues, see the [security policy](https://github.com/pixelspringer/point-of-interest-home-assistant/security/policy).
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I use the latest release of Point of Interest.
+          required: true
+        - label: I searched the existing issues and this problem has not been reported yet.
+          required: true
+
+  - type: input
+    id: ha_version
+    attributes:
+      label: Home Assistant version
+      description: "*Settings → About*"
+      placeholder: "2026.3.0"
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Point of Interest version
+      description: Shown in HACS or in `manifest.json`.
+      placeholder: "1.0.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: installation
+    attributes:
+      label: Installation of Point of Interest
+      options:
+        - HACS
+        - Manual
+    validations:
+      required: true
+
+  - type: dropdown
+    id: source
+    attributes:
+      label: Opening hours source
+      options:
+        - "Automatic: OpenStreetMap (OSM)"
+        - "Manual: weekday schedule"
+        - "Manual: OSM format"
+    validations:
+      required: true
+
+  - type: input
+    id: opening_hours
+    attributes:
+      label: Opening hours
+      description: 'The `opening_hours` attribute of the *Operating status* entity, e.g. `Mo-Fr 08:00-18:00; PH off`.'
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What happens? Include the date and time at which the status was wrong.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: |
+        Open the place's device, then *⋮ → Download diagnostics* and drag the file here.
+        Name and search text are redacted, the opening hours stay visible. **Review the file before uploading.**
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: 'Relevant lines with debug logging enabled (`custom_components.point_of_interest: debug`), or "none".'
+      render: text
+    validations:
+      required: false

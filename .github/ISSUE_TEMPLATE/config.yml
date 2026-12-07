@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://pixelspringer.com/point-of-interest-home-assistant/
+    about: Installation, setup, opening hours format, entities and examples.
+  - name: Report a security vulnerability
+    url: https://github.com/pixelspringer/point-of-interest-home-assistant/security/advisories/new
+    about: Please report security issues privately, not as a public issue.
+  - name: Wrong opening hours on OpenStreetMap
+    url: https://www.openstreetmap.org/fixthemap
+    about: Opening hours found on OpenStreetMap are maintained there, everyone can correct them.
+  - name: Home Assistant Community
+    url: https://community.home-assistant.io/
+    about: General questions about Home Assistant.

@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Install the test dependencies for one Home Assistant release into the active
+# environment, ignoring the pins in requirements_test.txt. Requires uv.
+#   minimum: the version from hacs.json
+#   latest:  the newest pytest-homeassistant-custom-component
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+mypy=$(grep -E '^mypy==' requirements_dev.txt)
+
+case "${1:-}" in
+  minimum)
+    ha=$(python3 -c 'import json; print(json.load(open("hacs.json"))["homeassistant"])')
+    # Oldest test package of this release series, its Home Assistant pin is
+    # replaced with the exact minimum version. The exact Python version is
+    # passed on, newer releases require a minimum patch version.
+    phcc=$(printf 'pytest-homeassistant-custom-component>=0.13\nhomeassistant==%s.*\n' "${ha%.*}" |
+      uv pip compile - --python-version "$(python3 -c 'import platform; print(platform.python_version())')" \
+        --resolution lowest-direct --no-header --no-annotate --quiet |
+      grep -E '^pytest-homeassistant-custom-component==')
+    uv pip install "$phcc" "$mypy" --override <(printf 'homeassistant==%s\n' "$ha")
+    ;;
+  latest)
+    uv pip install --upgrade pytest-homeassistant-custom-component "$mypy"
+    ;;
+  *)
+    echo "Usage: $0 minimum|latest" >&2
+    exit 2
+    ;;
+esac
+
+# holidays in the version of the workday integration of the installed release,
+# as Home Assistant would install it next to Point of Interest.
+holidays=$(python3 -c '
+import json, pathlib, homeassistant.components as c
+manifest = pathlib.Path(c.__path__[0], "workday", "manifest.json")
+print(next(r for r in json.loads(manifest.read_text())["requirements"] if r.startswith("holidays")))')
+uv pip install "$holidays"
+
+python3 -c 'from homeassistant.const import __version__; import holidays; print("Home Assistant", __version__, "holidays", holidays.__version__)'

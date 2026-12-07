@@ -1,0 +1,227 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Añadir un lugar",
+        "description": "Pon un nombre al lugar y elige de dónde provienen sus horarios. Todo se puede cambiar más tarde.",
+        "data": {
+          "poi_name": "Nombre",
+          "icon": "Símbolo",
+          "source": "Origen del horario"
+        },
+        "data_description": {
+          "poi_name": "Por ejemplo Panadería, Farmacia o Punto limpio. Se usa como nombre del dispositivo.",
+          "icon": "Se muestra en el estado de apertura y en los textos de todos los paneles, por ejemplo mdi:food-croissant o mdi:pill. Vacío: símbolos de tienda que muestran el estado.",
+          "source": "Automático: se busca en OpenStreetMap con un texto de búsqueda y se actualiza cada semana. Manual: introduces el horario tú mismo, como horario semanal (un tramo por día, en la sección Configuración de la página del dispositivo) o en formato OSM (siguiente paso, también para pausas, festivos y días especiales)."
+        }
+      },
+      "details": {
+        "title": "Horarios y festivos",
+        "description": "Configura el origen elegido. Los festivos (PH) son los del país configurado en Home Assistant ({country}).",
+        "data": {
+          "osm_search_string": "Búsqueda OSM: Texto de búsqueda",
+          "custom_opening_hours": "Formato OSM: Horario",
+          "holiday_subdivision": "Región para los festivos"
+        },
+        "data_description": {
+          "osm_search_string": "Nombre y ciudad del lugar, por ejemplo «Mercadona Valencia».",
+          "custom_opening_hours": "Por ejemplo «Mo-Fr 08:00-12:00,14:00-18:00; Sa 09:00-13:00; PH off».",
+          "holiday_subdivision": "Comunidad o región con festivos adicionales. Vacío: solo festivos nacionales."
+        }
+      }
+    },
+    "error": {
+      "name_required": "Introduce un nombre.",
+      "name_exists": "Ya existe un lugar con este nombre.",
+      "search_required": "Introduce un texto de búsqueda para OpenStreetMap.",
+      "opening_hours_required": "Introduce el horario.",
+      "invalid_opening_hours": "No se puede leer el horario. Usa el formato de OpenStreetMap, por ejemplo «Mo-Fr 08:00-18:00»."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Editar lugar",
+        "description": "Los festivos (PH) son los del país configurado en Home Assistant ({country}).",
+        "data": {
+          "poi_name": "Nombre",
+          "icon": "Símbolo",
+          "source": "Origen del horario",
+          "osm_search_string": "Búsqueda OSM: Texto de búsqueda",
+          "custom_opening_hours": "Formato OSM: Horario",
+          "holiday_subdivision": "Región para los festivos"
+        },
+        "data_description": {
+          "poi_name": "Un nombre nuevo renombra el dispositivo, pero no los ID de las entidades.",
+          "icon": "Se muestra en el estado de apertura y en los textos de todos los paneles, por ejemplo mdi:food-croissant o mdi:pill. Vacío: símbolos de tienda que muestran el estado.",
+          "source": "Automático: se busca en OpenStreetMap con el texto de búsqueda y se actualiza cada semana. Manual: introduces el horario tú mismo, como horario semanal (un tramo por día, en la sección Configuración de la página del dispositivo) o en formato OSM (campo de abajo, también para pausas, festivos y días especiales).",
+          "osm_search_string": "Nombre y ciudad del lugar, por ejemplo «Mercadona Valencia». Un texto modificado se vuelve a buscar.",
+          "custom_opening_hours": "Por ejemplo «Mo-Fr 08:00-12:00,14:00-18:00; Sa 09:00-13:00; PH off».",
+          "holiday_subdivision": "Comunidad o región con festivos adicionales. Vacío: solo festivos nacionales."
+        }
+      }
+    },
+    "error": {
+      "name_required": "Introduce un nombre.",
+      "name_exists": "Ya existe un lugar con este nombre.",
+      "search_required": "Introduce un texto de búsqueda para OpenStreetMap.",
+      "opening_hours_required": "Introduce el horario.",
+      "invalid_opening_hours": "No se puede leer el horario. Usa el formato de OpenStreetMap, por ejemplo «Mo-Fr 08:00-18:00»."
+    }
+  },
+  "selector": {
+    "source": {
+      "options": {
+        "openstreetmap": "Automático: OpenStreetMap (OSM)",
+        "config_weekdays": "Manual: horario semanal",
+        "config_custom": "Manual: formato OSM"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "operating_status": {
+        "name": "Estado de apertura",
+        "state_attributes": {
+          "source": {
+            "name": "Origen",
+            "state": {
+              "openstreetmap": "Automático: OpenStreetMap (OSM)",
+              "config_weekdays": "Manual: horario semanal",
+              "config_custom": "Manual: formato OSM"
+            }
+          },
+          "opening_hours": {
+            "name": "Horario"
+          },
+          "next_change": {
+            "name": "Próximo cambio"
+          },
+          "text_short_with_time": {
+            "name": "Texto corto con hora"
+          },
+          "text_short_with_duration": {
+            "name": "Texto corto con duración"
+          },
+          "text_long_with_time": {
+            "name": "Texto largo con hora"
+          },
+          "text_long_with_duration": {
+            "name": "Texto largo con duración"
+          }
+        }
+      },
+      "closing_soon": {
+        "name": "Cierra pronto"
+      },
+      "opening_soon": {
+        "name": "Abre pronto"
+      }
+    },
+    "button": {
+      "query_opening_hours": {
+        "name": "Búsqueda OSM: Buscar ahora"
+      }
+    },
+    "number": {
+      "pre_warning_time": {
+        "name": "Tiempo de aviso para «pronto»"
+      }
+    },
+    "select": {
+      "source": {
+        "name": "Origen del horario",
+        "state": {
+          "openstreetmap": "Automático: OpenStreetMap (OSM)",
+          "config_weekdays": "Manual: horario semanal",
+          "config_custom": "Manual: formato OSM"
+        }
+      },
+      "first_weekday": {
+        "name": "Horario semanal: Primer día",
+        "state": {
+          "monday": "Lunes",
+          "tuesday": "Martes",
+          "wednesday": "Miércoles",
+          "thursday": "Jueves",
+          "friday": "Viernes",
+          "saturday": "Sábado",
+          "sunday": "Domingo"
+        }
+      }
+    },
+    "sensor": {
+      "next_change": {
+        "name": "Próximo cambio"
+      },
+      "text_short_with_duration": {
+        "name": "Texto corto con duración"
+      },
+      "text_short_with_time": {
+        "name": "Texto corto con hora"
+      },
+      "text_long_with_duration": {
+        "name": "Texto largo con duración"
+      },
+      "text_long_with_time": {
+        "name": "Texto largo con hora"
+      },
+      "weekday_schedule": {
+        "name": "Horario semanal: En formato OSM"
+      },
+      "osm_status": {
+        "name": "Búsqueda OSM: Resultado",
+        "state": {
+          "not_queried": "Aún no buscado",
+          "not_configured": "Sin texto de búsqueda",
+          "found": "Encontrado",
+          "not_found": "No encontrado",
+          "error": "Error"
+        },
+        "state_attributes": {
+          "place": {
+            "name": "Lugar"
+          },
+          "queried_at": {
+            "name": "Buscado el"
+          },
+          "error": {
+            "name": "Error"
+          }
+        }
+      },
+      "osm_opening_hours": {
+        "name": "Búsqueda OSM: Horario encontrado",
+        "state_attributes": {
+          "full_text": {
+            "name": "Texto completo"
+          }
+        }
+      }
+    },
+    "text": {
+      "search_string": {
+        "name": "Búsqueda OSM: Texto de búsqueda"
+      },
+      "custom_opening_hours": {
+        "name": "Formato OSM: Horario"
+      }
+    },
+    "time": {
+      "schedule_open": {
+        "name": "Horario semanal: Día {day} desde"
+      },
+      "schedule_close": {
+        "name": "Horario semanal: Día {day} hasta"
+      }
+    }
+  },
+  "exceptions": {
+    "lookup_failed": {
+      "message": "La búsqueda en OpenStreetMap ha fallado: {error}"
+    },
+    "invalid_opening_hours": {
+      "message": "No se puede leer el horario «{value}». Usa el formato de OpenStreetMap, por ejemplo «Mo-Fr 08:00-18:00»."
+    }
+  }
+}

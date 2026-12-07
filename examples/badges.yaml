@@ -1,0 +1,27 @@
+# Badges at the top of a dashboard view, checked and photographed by
+# screenshots/ in one view. The "--8<--" lines mark the parts the
+# documentation embeds.
+
+# --8<-- [start:badge]
+# Badge of the integration: place and operating status above the next change,
+# colored like a traffic light
+- type: custom:point-of-interest-badge
+  entity: binary_sensor.bakery_operating_status
+- type: custom:point-of-interest-badge
+  entity: binary_sensor.pharmacy_operating_status
+- type: custom:point-of-interest-badge
+  entity: binary_sensor.recycling_center_operating_status
+  variant: duration
+# --8<-- [end:badge]
+
+# --8<-- [start:entity-badge]
+# Standard entity badge with the text attributes of the operating status
+- type: entity
+  entity: binary_sensor.pharmacy_operating_status
+  name:
+    type: device
+  show_name: true
+  state_content:
+    - state
+    - text_short_with_time
+# --8<-- [end:entity-badge]

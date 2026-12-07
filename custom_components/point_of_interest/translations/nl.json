@@ -1,0 +1,227 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Plaats toevoegen",
+        "description": "Geef de plaats een naam en kies waar de openingstijden vandaan komen. Alles kan later worden gewijzigd.",
+        "data": {
+          "poi_name": "Naam",
+          "icon": "Symbool",
+          "source": "Bron van de openingstijden"
+        },
+        "data_description": {
+          "poi_name": "Bijvoorbeeld Bakkerij, Apotheek of Milieustraat. Wordt gebruikt als apparaatnaam.",
+          "icon": "Wordt getoond bij de openingsstatus en de teksten in alle dashboards, bijvoorbeeld mdi:food-croissant of mdi:pill. Leeg: winkelsymbolen die de status tonen.",
+          "source": "Automatisch: gezocht op OpenStreetMap met een zoektekst en wekelijks bijgewerkt. Handmatig: je voert de tijden zelf in, als weekschema (één tijdvak per dag, in het gedeelte Configuratie van de apparaatpagina) of in OSM-formaat (volgende stap, ook voor pauzes, feestdagen en bijzondere dagen)."
+        }
+      },
+      "details": {
+        "title": "Openingstijden en feestdagen",
+        "description": "Stel de gekozen bron in. Feestdagen (PH) zijn die van het land dat in Home Assistant is ingesteld ({country}).",
+        "data": {
+          "osm_search_string": "OSM-zoekopdracht: Zoektekst",
+          "custom_opening_hours": "OSM-formaat: Openingstijden",
+          "holiday_subdivision": "Regio voor feestdagen"
+        },
+        "data_description": {
+          "osm_search_string": "Naam en plaats, bijvoorbeeld \"Albert Heijn Utrecht\".",
+          "custom_opening_hours": "Bijvoorbeeld \"Mo-Fr 08:00-12:00,14:00-18:00; Sa 09:00-13:00; PH off\".",
+          "holiday_subdivision": "Provincie of regio met extra feestdagen. Leeg: alleen landelijke feestdagen."
+        }
+      }
+    },
+    "error": {
+      "name_required": "Voer een naam in.",
+      "name_exists": "Er bestaat al een plaats met deze naam.",
+      "search_required": "Voer een zoektekst voor OpenStreetMap in.",
+      "opening_hours_required": "Voer de openingstijden in.",
+      "invalid_opening_hours": "De openingstijden kunnen niet worden gelezen. Gebruik het OpenStreetMap-formaat, bijvoorbeeld \"Mo-Fr 08:00-18:00\"."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Plaats bewerken",
+        "description": "Feestdagen (PH) zijn die van het land dat in Home Assistant is ingesteld ({country}).",
+        "data": {
+          "poi_name": "Naam",
+          "icon": "Symbool",
+          "source": "Bron van de openingstijden",
+          "osm_search_string": "OSM-zoekopdracht: Zoektekst",
+          "custom_opening_hours": "OSM-formaat: Openingstijden",
+          "holiday_subdivision": "Regio voor feestdagen"
+        },
+        "data_description": {
+          "poi_name": "Een nieuwe naam hernoemt het apparaat, maar niet de entiteit-ID's.",
+          "icon": "Wordt getoond bij de openingsstatus en de teksten in alle dashboards, bijvoorbeeld mdi:food-croissant of mdi:pill. Leeg: winkelsymbolen die de status tonen.",
+          "source": "Automatisch: gezocht op OpenStreetMap met de zoektekst en wekelijks bijgewerkt. Handmatig: je voert de tijden zelf in, als weekschema (één tijdvak per dag, in het gedeelte Configuratie van de apparaatpagina) of in OSM-formaat (veld hieronder, ook voor pauzes, feestdagen en bijzondere dagen).",
+          "osm_search_string": "Naam en plaats, bijvoorbeeld \"Albert Heijn Utrecht\". Een gewijzigde tekst wordt opnieuw gezocht.",
+          "custom_opening_hours": "Bijvoorbeeld \"Mo-Fr 08:00-12:00,14:00-18:00; Sa 09:00-13:00; PH off\".",
+          "holiday_subdivision": "Provincie of regio met extra feestdagen. Leeg: alleen landelijke feestdagen."
+        }
+      }
+    },
+    "error": {
+      "name_required": "Voer een naam in.",
+      "name_exists": "Er bestaat al een plaats met deze naam.",
+      "search_required": "Voer een zoektekst voor OpenStreetMap in.",
+      "opening_hours_required": "Voer de openingstijden in.",
+      "invalid_opening_hours": "De openingstijden kunnen niet worden gelezen. Gebruik het OpenStreetMap-formaat, bijvoorbeeld \"Mo-Fr 08:00-18:00\"."
+    }
+  },
+  "selector": {
+    "source": {
+      "options": {
+        "openstreetmap": "Automatisch: OpenStreetMap (OSM)",
+        "config_weekdays": "Handmatig: weekschema",
+        "config_custom": "Handmatig: OSM-formaat"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "operating_status": {
+        "name": "Openingsstatus",
+        "state_attributes": {
+          "source": {
+            "name": "Bron",
+            "state": {
+              "openstreetmap": "Automatisch: OpenStreetMap (OSM)",
+              "config_weekdays": "Handmatig: weekschema",
+              "config_custom": "Handmatig: OSM-formaat"
+            }
+          },
+          "opening_hours": {
+            "name": "Openingstijden"
+          },
+          "next_change": {
+            "name": "Volgende wijziging"
+          },
+          "text_short_with_time": {
+            "name": "Tekst kort met tijd"
+          },
+          "text_short_with_duration": {
+            "name": "Tekst kort met duur"
+          },
+          "text_long_with_time": {
+            "name": "Tekst lang met tijd"
+          },
+          "text_long_with_duration": {
+            "name": "Tekst lang met duur"
+          }
+        }
+      },
+      "closing_soon": {
+        "name": "Sluit binnenkort"
+      },
+      "opening_soon": {
+        "name": "Opent binnenkort"
+      }
+    },
+    "button": {
+      "query_opening_hours": {
+        "name": "OSM-zoekopdracht: Nu zoeken"
+      }
+    },
+    "number": {
+      "pre_warning_time": {
+        "name": "Waarschuwingstijd voor \"binnenkort\""
+      }
+    },
+    "select": {
+      "source": {
+        "name": "Bron van de openingstijden",
+        "state": {
+          "openstreetmap": "Automatisch: OpenStreetMap (OSM)",
+          "config_weekdays": "Handmatig: weekschema",
+          "config_custom": "Handmatig: OSM-formaat"
+        }
+      },
+      "first_weekday": {
+        "name": "Weekschema: Eerste dag",
+        "state": {
+          "monday": "Maandag",
+          "tuesday": "Dinsdag",
+          "wednesday": "Woensdag",
+          "thursday": "Donderdag",
+          "friday": "Vrijdag",
+          "saturday": "Zaterdag",
+          "sunday": "Zondag"
+        }
+      }
+    },
+    "sensor": {
+      "next_change": {
+        "name": "Volgende wijziging"
+      },
+      "text_short_with_duration": {
+        "name": "Tekst kort met duur"
+      },
+      "text_short_with_time": {
+        "name": "Tekst kort met tijd"
+      },
+      "text_long_with_duration": {
+        "name": "Tekst lang met duur"
+      },
+      "text_long_with_time": {
+        "name": "Tekst lang met tijd"
+      },
+      "weekday_schedule": {
+        "name": "Weekschema: In OSM-formaat"
+      },
+      "osm_status": {
+        "name": "OSM-zoekopdracht: Resultaat",
+        "state": {
+          "not_queried": "Nog niet gezocht",
+          "not_configured": "Geen zoektekst",
+          "found": "Gevonden",
+          "not_found": "Niet gevonden",
+          "error": "Fout"
+        },
+        "state_attributes": {
+          "place": {
+            "name": "Plaats"
+          },
+          "queried_at": {
+            "name": "Gezocht op"
+          },
+          "error": {
+            "name": "Fout"
+          }
+        }
+      },
+      "osm_opening_hours": {
+        "name": "OSM-zoekopdracht: Gevonden openingstijden",
+        "state_attributes": {
+          "full_text": {
+            "name": "Volledige tekst"
+          }
+        }
+      }
+    },
+    "text": {
+      "search_string": {
+        "name": "OSM-zoekopdracht: Zoektekst"
+      },
+      "custom_opening_hours": {
+        "name": "OSM-formaat: Openingstijden"
+      }
+    },
+    "time": {
+      "schedule_open": {
+        "name": "Weekschema: Dag {day} van"
+      },
+      "schedule_close": {
+        "name": "Weekschema: Dag {day} tot"
+      }
+    }
+  },
+  "exceptions": {
+    "lookup_failed": {
+      "message": "Zoeken op OpenStreetMap is mislukt: {error}"
+    },
+    "invalid_opening_hours": {
+      "message": "De openingstijden \"{value}\" kunnen niet worden gelezen. Gebruik het OpenStreetMap-formaat, bijvoorbeeld \"Mo-Fr 08:00-18:00\"."
+    }
+  }
+}

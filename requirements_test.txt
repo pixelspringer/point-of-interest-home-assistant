@@ -1,0 +1,6 @@
+pytest-cov==7.1.0
+pytest-homeassistant-custom-component==0.13.375
+
+# Requirement of Point of Interest. Keep it equal to the version of the
+# workday and holiday integrations of the Home Assistant release pinned above.
+holidays==0.106
