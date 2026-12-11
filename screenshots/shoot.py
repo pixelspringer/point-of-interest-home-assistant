@@ -318,18 +318,30 @@ class HomeAssistant:
         """Call an action."""
         await self.post(f"/api/services/{domain}/{service}", data)
 
+    async def _ws_connect(self) -> aiohttp.ClientWebSocketResponse:
+        """Open and authenticate a WebSocket connection."""
+        ws = await self.session.ws_connect(f"{self.url}/api/websocket")
+        await ws.receive_json()
+        await ws.send_json(
+            {"type": "auth", "access_token": self.tokens["access_token"]}
+        )
+        if (await ws.receive_json())["type"] != "auth_ok":
+            raise SystemExit("WebSocket authentication failed")
+        return ws
+
     async def ws(self, message_type: str, **data: Any) -> Any:
         """Send a WebSocket command and return its result."""
-        if self._ws is None:
-            self._ws = await self.session.ws_connect(f"{self.url}/api/websocket")
-            await self._ws.receive_json()
-            await self._ws.send_json(
-                {"type": "auth", "access_token": self.tokens["access_token"]}
-            )
-            if (await self._ws.receive_json())["type"] != "auth_ok":
-                raise SystemExit("WebSocket authentication failed")
+        if self._ws is None or self._ws.closed:
+            self._ws = await self._ws_connect()
         self._id += 1
-        await self._ws.send_json({"id": self._id, "type": message_type, **data})
+        command = {"id": self._id, "type": message_type, **data}
+        try:
+            await self._ws.send_json(command)
+        except aiohttp.ClientConnectionResetError:
+            # Home Assistant closes the connection when its heartbeat pings stay
+            # unanswered, which happens while it is idle during the screenshots.
+            self._ws = await self._ws_connect()
+            await self._ws.send_json(command)
         while True:
             message = await self._ws.receive_json()
             if message.get("id") == self._id and message["type"] == "result":
