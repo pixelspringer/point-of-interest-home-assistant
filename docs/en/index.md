@@ -4,8 +4,8 @@
 
 Ever driven to the pharmacy, the recycling center or the supermarket only to find it closed five minutes ago? Point of Interest knows the opening hours of the places you care about and tells Home Assistant whether they are open, when they open or close next, and when that is about to happen—on a dashboard, in a notification or in any automation.
 
-![Overview of three places](assets/screenshots/example-1-light.png#only-light){ width="480" }
-![Overview of three places](assets/screenshots/example-1-dark.png#only-dark){ width="480" }
+![Badges of the integration](assets/screenshots/badges-light.png#only-light){ width="480" }
+![Badges of the integration](assets/screenshots/badges-dark.png#only-dark){ width="480" }
 
 ## Where do the opening hours come from?
 

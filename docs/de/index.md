@@ -4,8 +4,8 @@
 
 Schon mal zur Apotheke, zum Wertstoffhof oder in den Supermarkt gefahren – und vor verschlossener Tür gestanden, weil vor fünf Minuten Feierabend war? Point of Interest kennt die Öffnungszeiten deiner Orte und sagt Home Assistant, ob sie geöffnet haben, wann sie als Nächstes öffnen oder schließen und wann es so weit ist – auf dem Dashboard, als Benachrichtigung oder in jeder Automation.
 
-![Überblick über drei Orte](assets/screenshots/example-1-light.png#only-light){ width="480" }
-![Überblick über drei Orte](assets/screenshots/example-1-dark.png#only-dark){ width="480" }
+![Badges der Integration](assets/screenshots/badges-light.png#only-light){ width="480" }
+![Badges der Integration](assets/screenshots/badges-dark.png#only-dark){ width="480" }
 
 ## Woher kommen die Öffnungszeiten?
 
