@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 from collections.abc import Awaitable, Callable, Generator
+import json
+from pathlib import Path
 from typing import Any
 from unittest.mock import patch
 
@@ -27,6 +29,11 @@ from custom_components.point_of_interest.const import (
 NOW = "2026-12-07 09:00:00+00:00"
 TIME_ZONE = "Europe/Berlin"
 HOURS = "Mo-Fr 08:00-18:00; Sa 09:00-13:00; PH off"
+VERSION = json.loads(
+    (
+        Path(__file__).parents[1] / "custom_components/point_of_interest/manifest.json"
+    ).read_text(encoding="utf-8")
+)["version"]
 
 type SetupEntry = Callable[..., Awaitable[MockConfigEntry]]
 

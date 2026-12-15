@@ -10,6 +10,8 @@ from homeassistant.setup import async_setup_component
 
 from custom_components.point_of_interest.const import DOMAIN
 
+from .conftest import VERSION
+
 
 async def test_registers_script(hass: HomeAssistant) -> None:
     hass.config.components.add("frontend")
@@ -23,7 +25,7 @@ async def test_registers_script(hass: HomeAssistant) -> None:
     assert paths[0].url_path == "/point_of_interest_frontend"
     assert (Path(paths[0].path) / "point-of-interest-cards.js").is_file()
     add_extra_js_url.assert_called_once_with(
-        hass, "/point_of_interest_frontend/point-of-interest-cards.js?v=1.0.0"
+        hass, f"/point_of_interest_frontend/point-of-interest-cards.js?v={VERSION}"
     )
 
 
