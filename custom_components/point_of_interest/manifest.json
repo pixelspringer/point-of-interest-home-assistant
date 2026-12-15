@@ -11,5 +11,5 @@
   "issue_tracker": "https://github.com/pixelspringer/point-of-interest-home-assistant/issues",
   "loggers": ["holidays"],
   "requirements": ["holidays>=0.84"],
-  "version": "1.0.0"
+  "version": "1.0.1"
 }

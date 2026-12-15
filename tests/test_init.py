@@ -53,7 +53,7 @@ from custom_components.point_of_interest.diagnostics import (
     async_get_config_entry_diagnostics,
 )
 
-from .conftest import HOURS, SetupEntry
+from .conftest import HOURS, VERSION, SetupEntry
 
 OSM_PLACE = {
     "display_name": "Bakery, Main Street, Musterstadt",
@@ -112,7 +112,7 @@ async def test_setup_and_states(hass: HomeAssistant, setup_entry: SetupEntry) ->
     [device] = dr.async_entries_for_config_entry(dr.async_get(hass), entry.entry_id)
     assert device is not None
     assert device.name == "Bakery"
-    assert device.sw_version == "1.0.0"
+    assert device.sw_version == VERSION
     assert device.entry_type is dr.DeviceEntryType.SERVICE
     entities = er.async_entries_for_config_entry(er.async_get(hass), entry.entry_id)
     assert len(entities) == 3 + 1 + 1 + 2 + 8 + 2 + 14
@@ -559,4 +559,4 @@ async def test_diagnostics(hass: HomeAssistant, setup_entry: SetupEntry) -> None
     assert diagnostics["holidays"] == {"country": "DE", "subdivision": None}
     assert diagnostics["data"]["is_open"] is True
     assert diagnostics["data"]["next_change"] == "2026-12-07T18:00:00+01:00"
-    assert diagnostics["version"] == "1.0.0"
+    assert diagnostics["version"] == VERSION

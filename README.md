@@ -3,7 +3,7 @@
 [![CI](https://github.com/pixelspringer/point-of-interest-home-assistant/actions/workflows/ci.yaml/badge.svg)](https://github.com/pixelspringer/point-of-interest-home-assistant/actions/workflows/ci.yaml)
 [![Validate](https://github.com/pixelspringer/point-of-interest-home-assistant/actions/workflows/validate.yaml/badge.svg)](https://github.com/pixelspringer/point-of-interest-home-assistant/actions/workflows/validate.yaml)
 [![Release](https://img.shields.io/github/v/release/pixelspringer/point-of-interest-home-assistant)](https://github.com/pixelspringer/point-of-interest-home-assistant/releases)
-[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories)
+[![HACS Default](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://hacs.xyz/)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2026.3%2B-41BDF5)
 [![License](https://img.shields.io/github/license/pixelspringer/point-of-interest-home-assistant)](https://github.com/pixelspringer/point-of-interest-home-assistant/blob/main/LICENSE)
 
@@ -42,9 +42,11 @@ For each place you choose one of three sources:
 
 ### HACS (recommended)
 
-[![Open your Home Assistant instance and open this repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=pixelspringer&repository=point-of-interest-home-assistant&category=integration)
+Point of Interest is in the HACS default catalog. Search for "Point of Interest" in HACS, download it and restart Home Assistant.
 
-Or add `https://github.com/pixelspringer/point-of-interest-home-assistant` as a custom repository of type "Integration" in HACS. Then download "Point of Interest" and restart Home Assistant.
+Or open it in HACS directly:
+
+[![Open your Home Assistant instance and open this repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=pixelspringer&repository=point-of-interest-home-assistant&category=integration)
 
 ### Manual
 
