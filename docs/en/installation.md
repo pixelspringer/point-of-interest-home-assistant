@@ -2,13 +2,15 @@
 
 ## HACS
 
-[![Open your Home Assistant instance and open this repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=pixelspringer&repository=point-of-interest-home-assistant&category=integration)
+Point of Interest is in the HACS default catalog:
 
-Or manually in HACS:
-
-1. Add `https://github.com/pixelspringer/point-of-interest-home-assistant` as a custom repository of type "Integration".
+1. Open HACS and search for "Point of Interest".
 2. Download "Point of Interest".
 3. Restart Home Assistant.
+
+Or open it in HACS directly:
+
+[![Open your Home Assistant instance and open this repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=pixelspringer&repository=point-of-interest-home-assistant&category=integration)
 
 ## Manual
 
