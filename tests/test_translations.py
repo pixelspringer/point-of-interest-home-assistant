@@ -8,7 +8,9 @@ from typing import Any
 
 import pytest
 
-COMPONENT = Path(__file__).parents[1] / "custom_components" / "point_of_interest"
+COMPONENT = next(
+    (Path(__file__).parents[1] / "custom_components").glob("*/manifest.json")
+).parent
 TRANSLATIONS = sorted((COMPONENT / "translations").glob("*.json"))
 
 
