@@ -46,6 +46,18 @@ body:
       required: true
 
   - type: dropdown
+    id: ha_installation
+    attributes:
+      label: Home Assistant installation type
+      options:
+        - Home Assistant OS
+        - Home Assistant Container
+        - Home Assistant Core
+        - Other
+    validations:
+      required: false
+
+  - type: dropdown
     id: source
     attributes:
       label: Opening hours source
@@ -73,6 +85,16 @@ body:
       required: true
 
   - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Set up a place with …
+        2. …
+    validations:
+      required: true
+
+  - type: textarea
     id: expected
     attributes:
       label: Expected behavior
@@ -95,5 +117,13 @@ body:
       label: Logs
       description: 'Relevant lines with debug logging enabled (`custom_components.point_of_interest: debug`), or "none".'
       render: text
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional context
+      description: Screenshots, configuration details or anything else that helps.
     validations:
       required: false

@@ -9,8 +9,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+domain=$(basename "$(dirname custom_components/*/manifest.json)")
 image="${HA_IMAGE:-ghcr.io/home-assistant/home-assistant:stable}"
-container=point-of-interest-screenshots
+container="${domain//_/-}-screenshots"
 port="${HA_PORT:-8124}"
 languages=("$@")
 [[ ${#languages[@]} -eq 0 ]] && languages=(en de)
