@@ -1,9 +1,11 @@
 # Changes here will be overwritten by Copier; do not edit manually.
-_commit: v1.0.0
+_commit: v1.1.0
 _src_path: gh:pixelspringer/home-assistant-integration-template
 codeowner: '@marc-teuber'
-description_de: Öffnungszeiten von Geschäften, Ärzten und Einrichtungen als Entitäten in Home Assistant
-description_en: Opening hours of shops, doctors and public facilities as entities in Home Assistant
+description_de: Öffnungszeiten von Geschäften, Ärzten und Einrichtungen als Entitäten
+    in Home Assistant
+description_en: Opening hours of shops, doctors and public facilities as entities
+    in Home Assistant
 docs_base_url: https://pixelspringer.com/point-of-interest-home-assistant
 docs_logo_icon: material/store-clock
 domain: point_of_interest
