@@ -1,5 +1,9 @@
 pytest-cov==7.1.0
 pytest-homeassistant-custom-component==0.13.375
+# Temporary workaround: habluetooth 10.x removed util.recover_adapter, which
+# pytest-homeassistant-custom-component 0.13.375 still patches in its
+# mock_bluetooth_adapters fixture.
+habluetooth<10
 
 # Requirement of Point of Interest. Keep it equal to the version of the
 # workday and holiday integrations of the Home Assistant release pinned above.
